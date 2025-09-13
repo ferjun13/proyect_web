@@ -1,0 +1,55 @@
+{% load static %}
+<!doctype html>
+<html lang="en" class="h-full">
+  <head>
+    <meta charset="utf-8">
+    <title>{% block title %}Home · Fer's Project{% endblock %}</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <!-- dev-only: try Tailwind without any build step -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    {% block extra_head %}{% endblock %}
+  </head>
+  <body class="min-h-screen flex flex-col bg-gradient-to-b from-slate-50 to-slate-100 text-slate-800">
+    <!-- Top nav -->
+    <header class="sticky top-0 z-40 backdrop-blur bg-white/70 border-b border-slate-200">
+      <div class="mx-auto max-w-screen-2xl px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between">
+        <a href="{% url 'home' %}" class="font-semibold tracking-tight">
+          Fer's Project ✨
+        </a>
+        <nav class="flex items-center gap-4 text-sm">
+          {% if request.user.is_authenticated %}
+            <span class="hidden sm:inline text-slate-600">Hi, {{ request.user.first_name|default:request.user.username }}</span>
+            <form action="{% url 'logout' %}" method="post" class="inline">
+              {% csrf_token %}
+              <button type="submit"
+                      class="inline-flex items-center rounded-lg px-3 py-1.5 border border-slate-300 hover:bg-slate-50">
+                Logout
+              </button>
+            </form>
+          {% else %}
+            <a href="{% url 'login' %}" class="inline-flex items-center rounded-lg px-3 py-1.5 border border-slate-300 hover:bg-slate-50">Login</a>
+          {% endif %}
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1 px-4 sm:px-6 lg:px-8 py-10">
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="border-t border-slate-200">
+      <div class="mx-auto max-w-screen-2xl px-4 sm:px-6 lg:px-8 py-8 text-sm text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <p>© 2025 Rubén</p>
+        <p class="opacity-80">Built with Django + Tailwind + Unfold.</p>
+      </div>
+    </footer>
+
+    {% block extra_js %}{% endblock %}
+  </body>
+</html>

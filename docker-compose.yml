@@ -1,0 +1,20 @@
+services:
+  wildfire:
+    build:
+      context: .
+    command: sh -c "make run"
+    volumes:
+      - .:/app
+      - ./data:/data
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      - DJANGO_SETTINGS_MODULE=config.settings.dev
+    networks:
+      - django_network
+
+networks:
+  django_network:
+    driver: bridge
